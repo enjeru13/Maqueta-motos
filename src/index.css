@@ -1,0 +1,47 @@
+/* 1. Importamos la fuente Inter aquí para no ensuciar el HTML */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap");
+
+/* 2. Importamos Tailwind */
+@import "tailwindcss";
+
+/* 3. Definimos el tema (Colores de MotoManager) */
+@theme {
+  /* Tipografía */
+  --font-display: "Inter", sans-serif;
+
+  /* Colores del Sistema */
+  --color-primary: #f27f0d;
+
+  --color-background-light: #f8f7f5;
+  --color-background-dark: #221910;
+
+  --color-border-light: #e8dbce;
+  --color-border-dark: #3a2d20;
+
+  --color-text-main: #1c140d;
+  --color-text-muted: #9c7349;
+}
+
+/* 4. Estilos Globales (Scrollbar personalizado) */
+@layer base {
+  /* Esto asegura que el scrollbar se vea bien en toda la app */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d1d5db; /* Color gris suave */
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #9ca3af; /* Color gris más oscuro al hacer hover */
+  }
+
+  /* Fondo base para evitar pantallazos blancos al recargar */
+  body {
+    @apply bg-background-light dark:bg-background-dark text-text-main dark:text-white font-display;
+  }
+}
